@@ -245,15 +245,15 @@ footer{padding:32px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 
 /* Responsive */
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:36px;padding:76px 0 64px}
+  .hero{grid-template-columns:1fr;gap:36px;padding:60px 0 50px}
   .profile{order:-1;max-width:320px;margin:0 auto}
   .stats,.kpis,.metrics,.skills,.process,.mini{grid-template-columns:repeat(2,1fr)}
   .twocol,.split,.grid2,.about{grid-template-columns:1fr}
   .gallery{grid-template-columns:repeat(2,1fr)}
   .dash .panel{padding:20px}
   .cbox{height:280px}
-  nav a:nth-child(3),nav a:nth-child(4){display:none}
-  nav{gap:4px}
+  .funnel-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  nav{gap:4px;flex-wrap:wrap}
 }
 @media(max-width:600px){
   .wrap{width:calc(100% - 32px)}
@@ -268,8 +268,13 @@ footer{padding:32px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
   .actions{gap:10px}
   .btn{padding:12px 18px;font-size:13px}
   .contact{padding:56px 0}
+  .contact .actions{flex-direction:column;gap:10px}
+  .contact .actions .btn{width:100%;justify-content:center}
   .foot{flex-direction:column;text-align:center;gap:8px}
   #visitCounter{margin-left:0;padding-left:0;border-left:none;border-top:1px solid var(--line);padding-top:12px}
+  table{font-size:12px}
+  th,td{padding:8px 6px}
+  .funnel-grid{grid-template-columns:1fr}
 }
 @media(max-width:560px){.kpi strong{font-size:25px}}
 </style>
