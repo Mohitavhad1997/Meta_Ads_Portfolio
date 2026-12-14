@@ -195,7 +195,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12.5px;border-top:1px solid v
 .panel:hover::before{opacity:1}
 .panel h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em;font-weight:750}
 .panel .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
-.cbox{position:relative;height:340px}
+.cbox{position:relative;height:440px}
 .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:16px 0 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .insight{margin-top:18px;padding:16px 20px;background:var(--blue2);border-radius:var(--radius-sm);font-size:13.5px;color:#27415f;line-height:1.6;border:1px solid var(--blue3)}
@@ -639,10 +639,10 @@ var dataLabelOpts={color:'#17212b',font:{weight:'600',size:11},formatter:functio
 /* 1. Cost per result by client */
 var cl=D.filter(function(d){return d.wcost!==null}).sort(function(a,b){return a.wcost-b.wcost});
 new Chart(document.getElementById('chClient'),{type:'bar',data:{labels:cl.map(function(d){return d.name}),datasets:[{data:cl.map(function(d){return +d.wcost.toFixed(2)}),backgroundColor:cl.map(function(d){return d.type==='lead'?'#b45309':'#2457a6'}),borderRadius:3}]},
-options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'end',offset:4,formatter:function(v){return '₹'+v.toLocaleString('en-IN')}},tooltip:{callbacks:{label:function(c){var d=cl[c.dataIndex];return inr(d.wcost)+' per '+(d.type==='lead'?'lead':'conversation')},afterLabel:function(c){var d=cl[c.dataIndex];return d.results+' results · '+inr(d.spend)+' spend'}}}},scales:{x:{grid:grid,ticks:{callback:function(v){return '₹'+v}}},y:{grid:{display:false}}}}});
+options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},datalabels:{anchor:'end',align:'end',offset:4,formatter:function(v){return '₹'+v.toLocaleString('en-IN')}},tooltip:{callbacks:{label:function(c){var d=cl[c.dataIndex];return inr(d.wcost)+' per '+(d.type==='lead'?'lead':'conversation')},afterLabel:function(c){var d=cl[c.dataIndex];return d.results+' results · '+inr(d.spend)+' spend'}}}},scales:{x:{grid:grid,ticks:{callback:function(v){return '₹'+v}}},y:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){return v.length>24?v.slice(0,24)+'…':v}}}}});
 
 /* 2. Scatter */
-new Chart(document.getElementById('chScatter'),{type:'scatter',data:{datasets:D.map(function(d){return{label:d.name+(d.type==='lead'?' (leads)':''),backgroundColor:d.color,pointRadius:5,pointHoverRadius:7,data:d.camps.filter(function(c){return c.s!==null}).map(function(c){return{x:c.s,y:c.r,n:c.n}})}})},
+new Chart(document.getElementById('chScatter'),{type:'scatter',data:{datasets:D.map(function(d){return{label:d.name+(d.type==='lead'?' (leads)':''),backgroundColor:d.color,pointRadius:7,pointHoverRadius:9,data:d.camps.filter(function(c){return c.s!==null}).map(function(c){return{x:c.s,y:c.r,n:c.n}})}})},
 options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:9,boxHeight:9,usePointStyle:true}},tooltip:{callbacks:{label:function(c){return c.raw.n+': '+c.raw.y+' results for '+inr(c.raw.x)}}}},scales:{x:{type:'logarithmic',title:{display:true,text:'Spend (₹, log scale)'},grid:grid,ticks:{maxRotation:0,autoSkip:false,callback:function(v){return [100,300,1000,3000,10000].indexOf(v)>-1?'₹'+v.toLocaleString('en-IN'):''}}},y:{title:{display:true,text:'Results'},grid:grid,beginAtZero:true}}}});
 
 /* 3. Explorer */
